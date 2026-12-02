@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Ogada | Software Developer</title>
+<meta name="theme-color" content="#e10600">
+<meta name="description" content="Samuel Stephen Ogada is a software developer and problem solver in Lagos, Nigeria, learning and building with Python, Go, and AI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#000;--fg:#f4f4f5;--mut:#8b8b93;--acc:#ff2d20;--acc2:#ffffff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700}.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);margin-right:8px;font-size:.8rem}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;border:1px solid var(--line);transition:.3s;font-weight:500}
+.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,45,32,.25)}
+section{padding:110px 5vw;max-width:1200px;margin:auto}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:120px}
+h1{font-size:clamp(3rem,8vw,6.5rem);line-height:1;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,var(--acc),#fff,var(--acc),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1.1;margin:10px 0 24px}
+.hero p.lead{font-size:1.25rem;color:#c9c9cf;max-width:520px;margin:22px 0 30px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;margin-bottom:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.photo-wrap{perspective:900px;justify-self:center}
+.photo{position:relative;width:min(380px,80vw);aspect-ratio:4/5;border-radius:24px;transform-style:preserve-3d;transition:transform .15s;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{margin-top:-14px}}
+.photo .frame{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,45,32,.4);background:#0a0a0c;box-shadow:0 0 60px rgba(255,45,32,.18)}
+.photo img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translateY(-2%)}}
+.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:6rem;font-weight:700;color:var(--acc)}
+.photo .scan{position:absolute;left:0;right:0;height:80px;z-index:2;background:linear-gradient(transparent,rgba(255,45,32,.22),transparent);animation:scan 4s linear infinite}
+@keyframes scan{from{top:-80px}to{top:100%}}
+.photo .tag{position:absolute;z-index:3;background:rgba(0,0,0,.75);border:1px solid var(--line);padding:6px 12px;border-radius:10px;backdrop-filter:blur(6px)}
+.t1{left:-30px;bottom:50px;transform:translateZ(60px)}.t2{right:-24px;top:40px;transform:translateZ(80px)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(0,0,0,.6);padding:16px 0;position:relative;z-index:1}
+.ticker div{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:tick 25s linear infinite;font-size:1.3rem;font-weight:500}
+.ticker span::after{content:"✳";color:var(--acc);margin-left:50px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about .img{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1}
+.about .img img{width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+.about .cap{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(0,0,0,.7);padding:6px 12px;border-radius:8px}
+blockquote{border-left:2px solid var(--acc);padding-left:18px;margin:26px 0;font-size:1.15rem;color:#d8d8dd}
+.stats{display:flex;gap:40px;margin-top:20px}
+.stats b{display:block;font-size:2.6rem;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.03);transition:.3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--acc);background:rgba(255,45,32,.05)}
+.card h3{font-size:1rem;margin-bottom:12px;color:var(--acc)}
+.chip{display:inline-block;padding:4px 12px;margin:3px 3px 3px 0;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:#d0d0d6}
+.mission{margin-top:40px;border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(255,255,255,.03)}
+.mission li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.mission li:last-child{border:0}.mission i{font-style:normal;color:var(--acc);margin-right:14px;font-family:'JetBrains Mono',monospace}
+.live{color:#fff;background:var(--acc);padding:2px 10px;border-radius:99px;font-size:.7rem;margin-left:10px;animation:pulse 1.6s infinite}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:46px;padding:26px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.025);transition:.4s}
+.proj:hover{border-color:rgba(255,45,32,.5);transform:translateY(-4px)}
+.proj:nth-child(even) .viz{order:2}
+.viz{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#050507;border:1px solid var(--line)}
+.viz canvas{width:100%;height:100%;display:block}
+.viz .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'JetBrains Mono',monospace;font-size:1.05rem;padding:18px;pointer-events:none;text-shadow:0 0 18px #000}
+.proj h3{font-size:2rem;margin:6px 0 10px}
+.proj p{color:#bdbdc4;margin-bottom:16px}
+.links{display:flex;gap:12px;margin-top:18px}
+.links a{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}.links a:hover{border-color:var(--acc);color:var(--acc)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cl a{display:block;padding:18px 22px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:.3s}
+.cl a:hover{border-color:var(--acc);transform:translateX(8px)}
+.cl b{display:block;font-size:1.05rem}
+form{display:grid;gap:12px}
+input,textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:#fff;font:inherit}
+input:focus,textarea:focus{outline:0;border-color:var(--acc)}
+button{cursor:pointer;font:inherit}
+footer{border-top:1px solid var(--line);padding:34px 5vw;text-align:center;color:var(--mut);background:rgba(0,0,0,.7)}
+.t2k{background:var(--acc)}.t2k div{animation-direction:reverse;font-weight:700;color:#fff}.t2k span::after{color:#000}
+.wa{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--acc);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 30px rgba(255,45,32,.45)}
+.rv{opacity:0;transform:translateY(40px);transition:1s}.rv.on{opacity:1;transform:none}
+@media(max-width:820px){.hero,.about,.proj,.contact-grid{grid-template-columns:1fr}.proj:nth-child(even) .viz{order:0}nav ul li:not(:last-child){display:none}.t1{left:-6px}.t2{right:-6px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav>
+  <a class="logo" href="#home"><b>SO</b>samuelogada</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li><li><a class="btn p" href="https://wa.me/2349129999324">Let’s talk</a></li></ul>
+</nav>
+
+<header id="home">
+<section class="hero">
+  <div>
+    <div class="pill mono"><span class="dot"></span>Lagos, Nigeria / Available for opportunities</div>
+    <p class="mono">Hello, I’m</p>
+    <h1>Samuel Ogada.</h1>
+    <p class="mono" style="color:var(--acc);margin-top:14px">✳ Software Developer · <span id="type"></span></p>
+    <p class="lead">I turn imagination into reality through innovation, creativity and engineering.</p>
+    <div class="row"><a class="btn p" href="#projects">Explore my work</a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="row" style="margin-top:26px"><a class="mono" href="https://github.com/samuelogada20-web">GitHub</a><a class="mono" href="mailto:samuelogada20@gmail.com">Email</a><a class="mono" href="https://wa.me/2349129999324">WhatsApp</a></div>
+  </div>
+  <div class="photo-wrap">
+    <div class="photo" id="tilt">
+      <div class="frame">
+        <div class="fallback">SO</div>
+        <img src="samuel-ogada-profile.png" alt="Samuel Ogada, software developer in Lagos" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://red-white-portfolio.netlify.app/samuel-ogada-profile.png'}else{this.style.display='none'}">
+        <div class="scan"></div>
+      </div>
+      <div class="tag mono t1">Based in<br><span style="color:#fff">Lagos / Nigeria</span></div>
+      <div class="tag mono t2">Fig. 01<br><span style="color:#fff">The Developer</span></div>
+    </div>
+  </div>
+</section>
+</header>
+
+<div class="ticker"><div><span>CURIOUS BY NATURE</span><span>ALWAYS BUILDING</span><span>EXPLORING AI</span><span>LEARNING EVERY DAY</span><span>CURIOUS BY NATURE</span><span>ALWAYS BUILDING</span><span>EXPLORING AI</span><span>LEARNING EVERY DAY</span></div></div>
+
+<div class="ticker t2k"><div><span>PYTHON</span><span>GO</span><span>THREE.JS</span><span>FASTAPI</span><span>REACT</span><span>WEBSOCKETS</span><span>PYTHON</span><span>GO</span><span>THREE.JS</span><span>FASTAPI</span><span>REACT</span><span>WEBSOCKETS</span></div></div>
+<main>
+<section id="about" class="rv">
+  <div class="about">
+    <div class="img"><img src="samuel-ogada-profile.png" alt="Samuel Ogada in Lagos, Nigeria" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://red-white-portfolio.netlify.app/samuel-ogada-profile.png'}else{this.style.display='none'}"><div class="cap mono">Lagos, NG · 06°31′N 03°22′E</div></div>
+    <div>
+      <p class="mono">— A little about me · 01 / 04</p>
+      <h2>Building with curiosity.</h2>
+      <p class="mono" style="color:var(--acc)">On a journey of learning &amp; building</p><br>
+      <p>I’m a passionate software developer who loves building meaningful technology, solving problems, and exploring what artificial intelligence can do.</p><br>
+      <p>For me, technology is about more than writing code. It’s a way to transform imagination into something real, useful and built to make a difference. I’m based in Lagos, Nigeria, and always looking for the next thing to learn or build.</p>
+      <blockquote>Great developers aren’t the ones who know everything, but the ones who never stop learning, questioning and building.<br><span class="mono">My working philosophy</span></blockquote>
+      <div class="stats"><div><b data-n="13" data-s="+">0</b><span class="mono">repositories</span></div><div><b data-n="136">0</b><span class="mono">contributions</span></div><div><b data-n="3">0</b><span class="mono">areas of focus</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="rv">
+  <p class="mono">— My toolkit · 02 / 04</p>
+  <h2>A growing toolbox.</h2>
+  <p style="color:#bdbdc4;margin-bottom:30px">The languages, tools and ideas I’m learning to turn good questions into useful things.</p>
+  <div class="grid">
+    <div class="card"><h3>Languages</h3><span class="chip">Python</span><span class="chip">Go</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span></div>
+    <div class="card"><h3>Frontend</h3><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js</span><span class="chip">HTML &amp; CSS</span></div>
+    <div class="card"><h3>Backend</h3><span class="chip">FastAPI</span><span class="chip">WebSockets</span><span class="chip">REST APIs</span></div>
+    <div class="card"><h3>Ideas into action</h3><span class="chip">AI &amp; Machine Learning</span><span class="chip">Data structures &amp; algorithms</span><span class="chip">Problem solving</span></div>
+    <div class="card"><h3>Tools</h3><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div>
+  </div>
+  <div class="mission">
+    <p class="mono">— What I’m working on</p>
+    <h3 style="margin:6px 0 10px">Current mission control <span class="live">LIVE</span></h3>
+    <ul>
+      <li><span><i>01</i>Python development</span><span class="mono">Learning &amp; building</span></li>
+      <li><span><i>02</i>Go programming</span><span class="mono">Improving</span></li>
+      <li><span><i>03</i>Artificial intelligence</span><span class="mono">Exploring</span></li>
+      <li><span><i>04</i>Web development</span><span class="mono">Learning</span></li>
+      <li><span><i>05</i>Problem solving</span><span class="mono">Practising</span></li>
+    </ul>
+    <p class="mono" style="margin-top:14px">Always in progress · Lat 06.5244°N — Lon 03.3792°E</p>
+  </div>
+</section>
+
+<section id="projects" class="rv">
+  <div class="row" style="justify-content:space-between;align-items:end">
+    <div><p class="mono">— Selected builds &amp; experiments · 03 / 04</p><h2>Made with intent.</h2></div>
+    <a class="btn" href="https://github.com/samuelogada20-web">More on GitHub</a>
+  </div>
+  <p style="color:#bdbdc4;margin-bottom:34px">A few things I’ve been learning from by bringing them to life.</p>
+
+  <article class="proj">
+    <div class="viz"><canvas data-v="city"></canvas><div class="over">LAGOS NIGHT<br><span style="color:var(--acc)">3D WORLD · 01</span></div></div>
+    <div><p class="mono">Project / 01</p><h3>North Pole Mayhem</h3><p>A Christmas-inspired 3D multiplayer game, connecting an immersive Three.js world with FastAPI and WebSockets.</p><span class="chip">Three.js</span><span class="chip">FastAPI</span><span class="chip">WebSockets</span><div class="links"><a href="https://github.com/samuelogada20-web">GitHub</a><a href="https://github.com/samuelogada20-web">Explore</a></div></div>
+  </article>
+
+  <article class="proj">
+    <div class="viz"><canvas data-v="code"></canvas><div class="over"></div></div>
+    <div><p class="mono">Project / 02 · babyface-js</p><h3>Babyface</h3><p>An interactive JavaScript project for getting to grips with core programming fundamentals and logic.</p><span class="chip">JavaScript</span><span class="chip">Logic</span><span class="chip">Interactive</span><div class="links"><a href="https://github.com/samuelogada20-web">GitHub</a><a href="https://github.com/samuelogada20-web">Explore</a></div></div>
+  </article>
+
+  <article class="proj">
+    <div class="viz"><canvas data-v="sort"></canvas><div class="over" style="font-size:1.5rem;font-weight:700">FIND<br>THE<br>PATTERN</div></div>
+    <div><p class="mono">Project / 03 · dsachampions</p><h3>DSA Champions</h3><p>A growing collection of hands-on Python exercises in fundamental data structures and algorithms.</p><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Data structures</span><div class="links"><a href="https://github.com/samuelogada20-web">GitHub</a><a href="https://github.com/samuelogada20-web">Explore</a></div></div>
+  </article>
+
+  <article class="proj">
+    <div class="viz"><canvas data-v="island"></canvas><div class="over" style="font-size:1.4rem;font-weight:700">A MYSTERY,<br>A PYTHON.</div></div>
+    <div><p class="mono">Project / 04 · A Python experiment</p><h3>Mystery Island</h3><p>An exploratory Python project driven by curiosity, problem solving, and the fun of figuring things out.</p><span class="chip">Python</span><span class="chip">Exploration</span><div class="links"><a href="https://github.com/samuelogada20-web">GitHub</a><a href="https://github.com/samuelogada20-web">Explore</a></div></div>
+  </article>
+
+  <article class="proj">
+    <div class="viz"><canvas data-v="code2"></canvas><div class="over"></div></div>
+    <div><p class="mono">Project / 05 · Learn by building</p><h3>Python Practice</h3><p>Small Python exercises and experiments that turn everyday learning into practical experience.</p><span class="chip">Python</span><span class="chip">Exercises</span><span class="chip">Experiments</span><div class="links"><a href="https://github.com/samuelogada20-web">GitHub</a><a href="https://github.com/samuelogada20-web">Explore</a></div></div>
+  </article>
+
+  <div class="mission" style="text-align:center">
+    <p class="mono">— Where the work lives</p>
+    <h2 style="margin-bottom:10px">Open source. Open to learning.</h2>
+    <p style="color:#bdbdc4">My GitHub is where the small experiments, new ideas and learning-in-public all come together.</p>
+    <p class="mono" style="margin-top:18px">Contributions last 12 months</p>
+    <b style="font-size:3.4rem;color:var(--acc)">136</b><p class="mono">documented contributions on GitHub</p><br>
+    <a class="btn p" href="https://github.com/samuelogada20-web">Visit my GitHub</a>
+    <p class="mono" style="margin-top:14px">Building in public, one step at a time</p>
+  </div>
+</section>
+
+<section id="contact" class="rv">
+  <p class="mono">— Your next idea starts here · 04 / 04</p>
+  <h2>Have a good one in mind?</h2>
+  <p style="color:#bdbdc4;margin-bottom:30px">A project, an opportunity, or a good question — I’d love to hear what you’re thinking.</p>
+  <div class="contact-grid">
+    <div class="cl">
+      <a href="mailto:samuelogada20@gmail.com"><span class="mono">Email</span><b>samuelogada20@gmail.com</b></a>
+      <a href="https://wa.me/2349129999324"><span class="mono">WhatsApp / Phone</span><b>09129999324</b></a>
+      <a href="https://github.com/samuelogada20-web"><span class="mono">GitHub</span><b>samuelogada20-web</b></a>
+      <p class="mono">Based in Lagos, Nigeria</p>
+    </div>
+    <form id="f">
+      <p class="mono">— Send me a message</p>
+      <input id="n" placeholder="Your name" required>
+      <input id="e" type="email" placeholder="Your email" required>
+      <textarea id="m" rows="5" placeholder="Your message" required></textarea>
+      <button class="btn p" type="submit">Open email to send</button>
+      <p class="mono" style="text-transform:none;letter-spacing:0">Your message opens in your email app so you can send it directly.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<a class="wa" href="https://wa.me/2349129999324">WhatsApp me</a>
+<footer>
+  <div class="logo" style="color:#fff;margin-bottom:6px"><b>SO</b>samuelogada</div>
+  <p>Building the future, one line of code at a time.</p>
+  <p class="mono" style="margin-top:10px">© 2026 Samuel Ogada / <a href="https://github.com/samuelogada20-web">Made in Lagos, NG</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===== 3D background: wireframe core + orbiting rings + particles =====
+(function(){
+  const c=document.getElementById('bg');
+  const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x000000,1);
+  const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,200);cam.position.z=14;
+  const grp=new THREE.Group();s.add(grp);
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(3.2,1),new THREE.MeshBasicMaterial({color:0xff2d20,wireframe:true,transparent:true,opacity:.35}));
+  const inner=new THREE.Mesh(new THREE.OctahedronGeometry(1.6,0),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.6}));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(5,.015,8,120),new THREE.MeshBasicMaterial({color:0xff2d20,transparent:true,opacity:.5}));
+  const ring2=ring.clone();ring2.scale.setScalar(1.3);ring2.material=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.4});
+  grp.add(core,inner,ring,ring2);grp.position.x=5;
+  const N=1400,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=(Math.random()-.5)*70;pos[i*3+2]=(Math.random()-.5)*50}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.08,color:0xffffff,transparent:true,opacity:.7}));s.add(pts);
+  let mx=0,my=0,sy=0;
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  addEventListener('scroll',()=>sy=scrollY/(document.body.scrollHeight-innerHeight||1));
+  function rs(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();grp.position.x=innerWidth<820?0:5}
+  addEventListener('resize',rs);rs();
+  const t0=performance.now();
+  (function loop(){
+    const t=(performance.now()-t0)/1000;
+    core.rotation.x=t*.2;core.rotation.y=t*.3;inner.rotation.x=-t*.5;inner.rotation.z=t*.4;
+    ring.rotation.x=t*.35;ring.rotation.y=t*.15;ring2.rotation.y=-t*.25;ring2.rotation.z=t*.2;
+    pts.rotation.y=t*.02+sy*1.5;pts.rotation.x=sy*.6;
+    grp.position.y=-sy*8+Math.sin(t)*.3;
+    cam.position.x+=((mx*3)-cam.position.x)*.04;cam.position.y+=((-my*2)-cam.position.y)*.04;cam.lookAt(0,0,0);
+    r.render(s,cam);requestAnimationFrame(loop);
+  })();
+})();
+
+// ===== Photo 3D tilt =====
+(function(){
+  const el=document.getElementById('tilt');
+  const wrap=el.parentElement;
+  wrap.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg)`});
+  wrap.addEventListener('mouseleave',()=>el.style.transform='');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+})();
+
+// ===== Typing =====
+(function(){
+  const w=['Python','Go','AI','Three.js'],el=document.getElementById('type');let i=0,j=0,d=false;
+  (function tick(){const s=w[i];el.textContent=s.slice(0,j)+'▍';
+    if(!d&&j++===s.length){d=true;return setTimeout(tick,1200)}
+    if(d&&j--===0){d=false;i=(i+1)%w.length}
+    setTimeout(tick,d?50:110)})();
+})();
+
+// ===== Reveal + counters =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');
+  e.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';let v=0;const st=setInterval(()=>{v+=Math.ceil(n/40);if(v>=n){v=n;clearInterval(st)}b.textContent=String(v).padStart(n<10?2:1,'0')+(v===n?s:'')},30)});
+  io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// ===== Live project visuals (canvas 2D, animated) =====
+const A='#ff2d20',B='#ffffff';
+const codeA=['const play = () => {','  imagination.turnsIntoReality()','}'];
+const codeB=['~/practice/python','> keep_learning','Output: small steps, big ideas.'];
+const V={
+ city(c,x,t,w,h){ // lagos night skyline + snow
+  x.fillStyle='#02030a';x.fillRect(0,0,w,h);
+  for(let i=0;i<14;i++){const bw=w/14,bh=h*(.25+.4*Math.abs(Math.sin(i*7.3)));x.fillStyle='#0b0f1d';x.fillRect(i*bw,h-bh,bw-3,bh);
+    for(let k=0;k<12;k++){if(Math.sin(i*k+Math.floor(t*.8+k))>.3){x.fillStyle='rgba(255,255,255,.85)';x.fillRect(i*bw+6+(k%3)*9,h-bh+8+Math.floor(k/3)*14,4,6)}}}
+  x.fillStyle='#fff';for(let i=0;i<60;i++){x.fillRect((i*97+t*20*(1+i%3))%w,(i*53+t*40)%h,2,2)}
+ },
+ code(c,x,t,w,h,L=codeA){x.fillStyle='#07080c';x.fillRect(0,0,w,h);x.font=`${h*.075}px JetBrains Mono,monospace`;
+  const full=L.join('\n'),n=Math.floor(t*14)%(full.length+25),sh=full.slice(0,n).split('\n');
+  sh.forEach((l,i)=>{x.fillStyle=i%2?B:A;x.fillText((i+1)+'  '+l+(i===sh.length-1&&Math.floor(t*2)%2?'▍':''),w*.07,h*.3+i*h*.14)})},
+ code2(c,x,t,w,h){V.code(c,x,t,w,h,codeB)},
+ sort(c,x,t,w,h){x.fillStyle='#05060a';x.fillRect(0,0,w,h);const n=22,bw=w/n,ph=(t*1.2)%6;
+  for(let i=0;i<n;i++){const base=(Math.sin(i*1.7)*.5+.5);const sorted=(i+1)/n;const k=Math.min(1,Math.max(0,ph<3?ph/3:1-(ph-3)/3));
+   const v=base*(1-k)+sorted*k;x.fillStyle=`hsl(${(352+v*22)%360},92%,${46+v*22}%)`;x.fillRect(i*bw+2,h-v*h*.85-10,bw-4,v*h*.85)}},
+ island(c,x,t,w,h){x.fillStyle='#03060a';x.fillRect(0,0,w,h);
+  for(let k=0;k<4;k++){x.strokeStyle=`rgba(255,45,32,${.5-k*.1})`;x.beginPath();for(let i=0;i<=w;i+=6){const y=h*.65+k*14+Math.sin(i*.03+t*1.5+k)*8;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}
+  x.fillStyle='#1a0605';x.beginPath();x.ellipse(w/2,h*.62,w*.2,h*.08,0,Math.PI,0);x.fill();
+  x.strokeStyle=A;x.lineWidth=3;x.beginPath();for(let i=0;i<40;i++){const px=w*.3+i*w*.01,py=h*.4+Math.sin(i*.4+t*3)*8;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.lineWidth=1}
+};
+const cvs=[...document.querySelectorAll('canvas[data-v]')];
+cvs.forEach(c=>{c._on=false;new IntersectionObserver(e=>c._on=e[0].isIntersecting).observe(c)});
+(function draw(){const t=performance.now()/1000;
+  cvs.forEach(c=>{if(!c._on)return;const w=c.width=c.clientWidth*1,h=c.height=c.clientHeight*1;V[c.dataset.v](c,c.getContext('2d'),t,w,h)});
+  requestAnimationFrame(draw)})();
+
+// ===== Contact =====
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const n=document.getElementById('n').value,em=document.getElementById('e').value,m=document.getElementById('m').value;
+  location.href='mailto:samuelogada20@gmail.com?subject='+encodeURIComponent('Message from '+n)+'&body='+encodeURIComponent(m+'\n\n— '+n+' ('+em+')');
+});
+</script>
+</body>
+</html>
